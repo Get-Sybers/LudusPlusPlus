@@ -15,6 +15,8 @@ Ludus conventions — are documented here. The format is
 - Every collection comes from its own repository at a full commit: those that `templates/ninjasploitable` installs at build
   time, and those that `scripts/install_ansible_deps.sh` installs for ansible-lint (`requirements-ci.yml`). They came from
   Galaxy by their version.
+- The Exchange template checks .NET 4.8, Visual C++ 2013 and URL Rewrite against their published checksums. None is
+  published for the UCMA runtime: `ex_ucma_sha256` takes one.
 
 ### Added — the Home-Velo Velociraptor agent role
 
