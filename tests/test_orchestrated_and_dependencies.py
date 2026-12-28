@@ -248,6 +248,15 @@ def test_collection_declared_in_template_requirements_is_informational(lint, sou
     assert mine and all(f.level == "info" for f in mine), [f.as_text() for f in mine]
 
 
+def test_a_repository_that_is_the_collection_is_known_by_its_address(lint, source):
+    edit(source / DEBIAN.parent / "ansible/customize.yml", "  tasks:\n", "  tasks:\n    - name: use a collection the template installs itself\n      community.mysql.mysql_db:\n        name: x\n")
+    (source / DEBIAN.parent / "requirements.yml").write_text("collections:\n  - name: git+https://github.com/ansible-collections/community.mysql.git\n    version: e0e3a7ee06db06fb4babe88ee85bd650ffccd635\n", encoding="utf-8")
+    edit(source / DEBIAN, "  provisioner \"ansible\" {\n", "  provisioner \"shell-local\" {\n    environment_vars = [\"ANSIBLE_HOME=${var.ansible_home}\"]\n    inline           = [\"ansible-galaxy collection install -r \\\"${path.root}/requirements.yml\\\"\"]\n  }\n  provisioner \"ansible\" {\n")
+    _, by_rule = lint(source)
+    mine = [f for f in by_rule.get("T018", []) if "community.mysql" in f.message]
+    assert mine and all(f.level == "info" for f in mine), [f.as_text() for f in mine]
+
+
 def test_git_pinned_collection_requirement_is_accepted(lint, source):
     (source / DEBIAN.parent / "requirements.yml").write_text(
         "collections:\n  - name: git+https://github.com/Get-Sybers/FGNW.git#/ansible/collections/get_sybers.templates\n    version: e0e3a7ee06db06fb4babe88ee85bd650ffccd635\n",

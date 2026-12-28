@@ -29,7 +29,7 @@ user's installed roles and collections to every template build.
 | Template | Needs | Description |
 | --- | --- | --- |
 | `ludusplusplus-debian-13-x64-server-template` | — | Debian 13 (Trixie) minimal x64 server, `debian:debian`. Adapted from the [Ludus Packer starter](https://github.com/badsectorlabs/ludus_packer_template). |
-| `ninjasploitable-x64-server-template` | installs `community.general` + `ansible.mysql` from Galaxy at build time | Debian 12 target with vulnerable services, realmd/sssd AD-join packages, the themed vulnerable web content and an intentionally open MariaDB baked in at build; `debian:debian`. |
+| `ninjasploitable-x64-server-template` | installs `community.general` + `ansible.mysql` from GitHub at build time | Debian 12 target with vulnerable services, realmd/sssd AD-join packages, the themed vulnerable web content and an intentionally open MariaDB baked in at build; `debian:debian`. |
 
 ### Windows
 
