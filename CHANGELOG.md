@@ -7,6 +7,17 @@ Ludus conventions — are documented here. The format is
 
 ## [Unreleased]
 
+### Security — what CI installs is held to checksums
+
+- `requirements-ci.txt` pins every Python package of the toolchain with its checksums, those that come along
+  included, and pip takes nothing else. It is compiled from `requirements-ci.in`, which names the toolchain
+  itself. Dependabot raises both. The actionlint image is pinned by its digest.
+- Every collection comes from its own repository at a full commit: those that `templates/ninjasploitable` installs at build
+  time, and those that `scripts/install_ansible_deps.sh` installs for ansible-lint (`requirements-ci.yml`). They came from
+  Galaxy by their version.
+- The Exchange template checks .NET 4.8, Visual C++ 2013 and URL Rewrite against their published checksums. None is
+  published for the UCMA runtime: `ex_ucma_sha256` takes one.
+
 ### Added — the Home-Velo Velociraptor agent role
 
 - `ansible/roles/get_sybers.range_homevelo_agent` installs the Home-Velo Velociraptor agent on range

@@ -4,7 +4,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 TOOLS ?= $(CURDIR)/.tools
 ACTIONLINT_VERSION ?= 1.7.12
-ACTIONLINT_IMAGE ?= rhysd/actionlint:$(ACTIONLINT_VERSION)
+ACTIONLINT_IMAGE ?= rhysd/actionlint:$(ACTIONLINT_VERSION)@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 export LUDUS_CI_TOOLS := $(TOOLS)
 export PATH := $(TOOLS)/bin:$(PATH)
 export PACKER_PLUGIN_PATH := $(TOOLS)/packer-plugins
@@ -17,7 +17,7 @@ help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
 deps: ## Install the Python tooling (requirements-ci.txt)
-	$(PYTHON) -m pip install -r requirements-ci.txt
+	$(PYTHON) -m pip install --require-hashes -r requirements-ci.txt
 
 ansible-deps: ## Install the collections the Ludus server ships + this source's collections into .tools/ (for ansible-lint)
 	scripts/install_ansible_deps.sh "$(TOOLS)"

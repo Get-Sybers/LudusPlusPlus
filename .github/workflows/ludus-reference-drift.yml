@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: requirements-ci.txt
 
       - name: Install tooling
-        run: python -m pip install --quiet -r requirements-ci.txt
+        run: python -m pip install --quiet --require-hashes -r requirements-ci.txt
 
       - name: Re-derive the reference data from upstream main
         id: check

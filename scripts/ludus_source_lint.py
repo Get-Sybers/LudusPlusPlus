@@ -1428,11 +1428,12 @@ class TemplateContext:
     @staticmethod
     def _fqcn_from_requirement(target: str) -> str | None:
         """namespace.name of a collection requirement: a galaxy name, or the last path
-        component of a git source (`git+https://host/repo.git#/path/ns.name`)."""
+        component of a git source (`git+https://host/repo.git#/path/ns.name`), or of its
+        address where the repository is the collection (`git+https://host/ns.name.git`)."""
         if re.fullmatch(r"[a-z0-9_]+\.[a-z0-9_]+", target):
             return target
         tail = target.split("#", 1)[1] if "#" in target else target
-        tail = tail.split(",", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+        tail = tail.split(",", 1)[0].rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
         return tail if re.fullmatch(r"[a-z0-9_]+\.[a-z0-9_]+", tail) else None
 
     # -- T018 ------------------------------------------------------------------
